@@ -52,16 +52,24 @@ export const AlloVideo: React.FC = () => {
       <AbsoluteFill style={{ opacity, transform: `translateY(${lift}px)` }}>
         {sceneIndex === 0 && (
           <>
-            <div style={{ position: "absolute", top: "23%", left: "18%", right: "18%", textAlign: "center", fontSize: 22, letterSpacing: 6, opacity: 0.48 }}>INCOMING CALL</div>
-            <div style={{ position: "absolute", top: "39%", left: "50%", width: 0, height: 0 }}>
-              {[360, 470].map((diameter, i) => <React.Fragment key={diameter}>
-                <div style={{ position: "absolute", width: diameter, height: diameter, left: -diameter / 2, top: -diameter / 2, border: "5px solid #111", borderLeftColor: "transparent", borderTopColor: "transparent", borderBottomColor: "transparent", borderRadius: "50%", opacity: i === 0 ? 0.65 : 0.3, transform: "rotate(" + (localFrame * 3) + "deg)" }} />
-                <div style={{ position: "absolute", width: diameter, height: diameter, left: -diameter / 2, top: -diameter / 2, border: "5px solid #111", borderRightColor: "transparent", borderTopColor: "transparent", borderBottomColor: "transparent", borderRadius: "50%", opacity: i === 0 ? 0.65 : 0.3, transform: "rotate(" + (-localFrame * 3) + "deg)" }} />
-              </React.Fragment>)}
-              <div style={{ position: "absolute", left: -125, top: -125, width: 250, height: 250, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 230, lineHeight: 1, filter: "grayscale(1) brightness(0)", transform: "rotate(" + (Math.sin(localFrame / 4) * 9) + "deg) scale(" + (1 + Math.sin(localFrame / 7) * 0.04) + ")" }}>📞</div>
+            <div style={{ position: "absolute", top: "23%", left: "10%", right: "10%", textAlign: "center", fontSize: 22, letterSpacing: 6, opacity: 0.48 }}>INCOMING CALL</div>
+            <div style={{ position: "absolute", top: "42%", left: "50%", width: 0, height: 0 }}>
+              {[310, 420, 530].map((diameter, i) => <div key={diameter} style={{ position: "absolute", width: diameter, height: diameter, left: -diameter / 2, top: -diameter / 2, border: "4px solid #111820", borderRadius: "50%", opacity: [0.20, 0.13, 0.08][i], transform: `scale(${1 + Math.sin(localFrame / 7 + i) * 0.035})` }} />)}
+              <div style={{ position: "absolute", left: -112, top: -184, width: 224, height: 368, borderRadius: 38, background: "#080A0E", padding: 10, boxSizing: "border-box", boxShadow: "0 32px 80px #0004", transform: `rotate(${Math.sin(localFrame / 4) * 2}deg) translateY(${Math.sin(localFrame / 5) * 5}px)` }}>
+                <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 29, background: "linear-gradient(160deg,#242A33,#0D1016)", overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center" }}>
+                  <div style={{ position: "absolute", top: 10, width: 62, height: 6, borderRadius: 8, background: "#050609" }} />
+                  <div style={{ marginTop: 66, color: "#F5F5F7", fontSize: 18, opacity: 0.68 }}>входящий вызов</div>
+                  <div style={{ marginTop: 12, color: "#FFFFFF", fontSize: 30, fontWeight: 700 }}>Бейби</div>
+                  <div style={{ marginTop: 20, width: 72, height: 72, borderRadius: "50%", background: "#313A46", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38 }}>👤</div>
+                  <div style={{ position: "absolute", bottom: 30, left: 28, right: 28, display: "flex", justifyContent: "space-between" }}>
+                    <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#F04444", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 23 }}>×</div>
+                    <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#32C765", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontSize: 23 }}>⌕</div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div style={{ position: "absolute", top: "39%", left: "18%", width: "28%", textAlign: "center", fontSize: 40, fontWeight: 700, opacity: interpolate(localFrame, [8, 30, 170], [0, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: "translateX(" + interpolate(localFrame, [8, 30], [-90, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) + "px)" }}>бейби звонит</div>
-            <div style={{ position: "absolute", top: "39%", right: "18%", width: "28%", textAlign: "center", fontSize: 44, fontWeight: 700, opacity: interpolate(localFrame, [20, 42, 170], [0, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: "translateX(" + interpolate(localFrame, [20, 42], [90, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) + "px)" }}>«алло»</div>
+            <div style={{ position: "absolute", top: "40%", left: "7%", width: "29%", textAlign: "center", fontSize: 39, lineHeight: 1.12, fontWeight: 700, opacity: interpolate(localFrame, [8, 34, 170], [0, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: `translateX(${interpolate(localFrame, [8, 34], [105, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)` }}>бейби звонит</div>
+            <div style={{ position: "absolute", top: "40%", right: "7%", width: "25%", textAlign: "center", fontSize: 45, lineHeight: 1.12, fontWeight: 700, opacity: interpolate(localFrame, [18, 44, 170], [0, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: `translateX(${interpolate(localFrame, [18, 44], [-105, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}px)` }}>«алло»</div>
           </>
         )}
         {sceneIndex === 1 && (
