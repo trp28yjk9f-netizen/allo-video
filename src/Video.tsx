@@ -43,7 +43,7 @@ export const AlloVideo: React.FC = () => {
 
   const safeArt = { position: "absolute" as const, left: "18%", right: "18%", top: "14%", height: "49%", display: "flex", alignItems: "center", justifyContent: "center" as const };
   const captionStyle: React.CSSProperties = {
-    position: "absolute", left: "8%", right: "20%", top: "67%",
+    position: "absolute", left: "8%", right: "8%", top: "67%",
     textAlign: "center", fontWeight: 700, textShadow: scene.dark ? "0 3px 20px #0008" : "none"
   };
 
