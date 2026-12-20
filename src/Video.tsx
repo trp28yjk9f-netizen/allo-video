@@ -19,7 +19,7 @@ const Figure: React.FC<{ light?: boolean; scale?: number }> = ({ light = false, 
   </div>
 );
 
-const Phone: React.FC<{ width?: number }> = ({ width = 190 }) => (
+const Phone: React.FC<{ width?: number }> = ({ width = 250 }) => (
   <div style={{ width, height: width * 1.65, borderRadius: width * 0.16, background: "#252A32", padding: width * 0.09, boxShadow: "0 30px 70px #0003", boxSizing: "border-box" }}>
     <div style={{ width: "100%", height: "100%", borderRadius: width * 0.1, background: "#F8F7F3", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", top: "5%", left: "35%", width: "30%", height: 7, borderRadius: 9, background: "#252A32" }} />
@@ -35,68 +35,75 @@ export const AlloVideo: React.FC = () => {
   const scene = scenes[sceneIndex];
   const localFrame = frame - sceneIndex * 192;
   const opacity = interpolate(localFrame, [0, 18, 168, 192], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const lift = interpolate(localFrame, [0, 30], [35, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const wordLine = (value: string, start: number, size: number) => value.split(" ").map((word, i) => {
+  const lift = interpolate(localFrame, [0, 30], [28, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const wordLine = (value: string, start: number) => value.split(" ").map((word, i) => {
     const wordOpacity = interpolate(localFrame, [start + i * 9, start + i * 9 + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-    return <span key={i} style={{ display: "inline-block", marginRight: 18, opacity: wordOpacity }}>{word}</span>;
+    return <span key={i} style={{ display: "inline-block", marginRight: 10, opacity: wordOpacity }}>{word}</span>;
   });
+
+  const safeArt = { position: "absolute" as const, left: "8%", right: "20%", top: "14%", height: "49%", display: "flex", alignItems: "center", justifyContent: "center" as const };
+  const captionStyle: React.CSSProperties = {
+    position: "absolute", left: "8%", right: "20%", top: "67%",
+    textAlign: "center", fontWeight: 700, textShadow: scene.dark ? "0 3px 20px #0008" : "none"
+  };
 
   return (
     <AbsoluteFill style={{ backgroundColor: scene.background, color: scene.dark ? "#F5F1EA" : "#20232A", fontFamily: "Arial, sans-serif", overflow: "hidden" }}>
       <AbsoluteFill style={{ opacity, transform: `translateY(${lift}px)` }}>
         {sceneIndex === 0 && (
           <>
-            <div style={{ position: "absolute", top: 135, left: 0, right: 0, textAlign: "center", fontSize: 28, letterSpacing: 8, opacity: 0.5 }}>INCOMING CALL</div>
-            <div style={{ position: "absolute", top: 270, left: "50%", transform: `translateX(-50%) rotate(${Math.sin(localFrame / 4) * 5}deg)` }}><Phone width={245} /></div>
-            <div style={{ position: "absolute", top: 760, left: 0, right: 0, textAlign: "center", fontSize: 54, color: "#A0A09B" }}>●　　　 ●　　　 ●</div>
+            <div style={{ position: "absolute", top: "17%", left: "8%", right: "20%", textAlign: "center", fontSize: 24, letterSpacing: 6, opacity: 0.48 }}>INCOMING CALL</div>
+            <div style={{ position: "absolute", top: "27%", left: "8%", right: "20%", textAlign: "center", fontSize: 280, lineHeight: 1, transform: `rotate(${Math.sin(localFrame / 4) * 7}deg) scale(${1 + Math.sin(localFrame / 7) * 0.035})` }}>📞</div>
           </>
         )}
         {sceneIndex === 1 && (
-          <>
-            <div style={{ position: "absolute", bottom: 220, left: 250, right: 250, height: 34, borderRadius: 8, background: "#8C8176", boxShadow: "0 20px 35px #0002" }} />
-            <div style={{ position: "absolute", bottom: 0, left: 360 }}><Figure scale={1.25} /></div>
-            <div style={{ position: "absolute", bottom: 255, right: 470, transform: `rotate(${Math.sin(localFrame / 5) * 4}deg)` }}><Phone width={130} /></div>
-            <div style={{ position: "absolute", top: 180, right: 250, fontSize: 120, opacity: 0.12 }}>〰</div>
-          </>
+          <div style={safeArt}>
+            <div style={{ position: "absolute", bottom: "24%", left: "8%", right: "8%", height: 24, borderRadius: 8, background: "#8C8176", boxShadow: "0 20px 35px #0002" }} />
+            <div style={{ position: "absolute", bottom: 0, left: "12%" }}><Figure scale={0.92} /></div>
+            <div style={{ position: "absolute", bottom: "28%", right: "10%", transform: `rotate(${Math.sin(localFrame / 5) * 4}deg)` }}><Phone width={115} /></div>
+            <div style={{ position: "absolute", top: "10%", right: "12%", fontSize: 100, opacity: 0.12 }}>〰</div>
+          </div>
         )}
         {sceneIndex === 2 && (
-          <>
-            <div style={{ position: "absolute", bottom: 80, left: 280 }}><Figure scale={1.35} /></div>
-            <div style={{ position: "absolute", top: 125, right: 300, width: 560, height: 430, borderRadius: "48% 52% 50% 45%", background: "#F4F1EB", boxShadow: "0 25px 60px #29304418", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <Figure light scale={0.78} />
+          <div style={safeArt}>
+            <div style={{ position: "absolute", bottom: 0, left: "2%" }}><Figure scale={1.05} /></div>
+            <div style={{ position: "absolute", top: "3%", right: "2%", width: "54%", height: "64%", borderRadius: "48% 52% 50% 45%", background: "#F4F1EB", boxShadow: "0 25px 60px #29304418", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Figure light scale={0.65} />
             </div>
-            <div style={{ position: "absolute", top: 470, right: 785, fontSize: 100, color: "#8B91A0" }}>?</div>
-          </>
+            <div style={{ position: "absolute", top: "44%", right: "48%", fontSize: 76, color: "#8B91A0" }}>?</div>
+          </div>
         )}
         {sceneIndex === 3 && (
           <>
             <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#121A27 0%,#26364A 58%,#101722 100%)" }} />
-            {Array.from({ length: 12 }).map((_, i) => <div key={i} style={{ position: "absolute", bottom: 210, left: i * 165 - 20, width: 125, height: 180 + (i % 4) * 55, background: "#111925", borderRadius: "8px 8px 0 0" }}>{Array.from({ length: 8 }).map((__, j) => <div key={j} style={{ display: "inline-block", width: 9, height: 12, margin: "9px 10px", background: (i + j) % 3 === 0 ? "#D4A96C" : "#425064", opacity: 0.7 }} />)}</div>)}
-            <div style={{ position: "absolute", bottom: 0, left: 660 }}><Figure scale={1.15} /></div>
-            <div style={{ position: "absolute", bottom: 330, right: 310, width: 5, height: 130, background: "#AEB8C5", transform: "rotate(18deg)", borderRadius: 8 }} />
-            <div style={{ position: "absolute", top: 100, left: 0, right: 0, textAlign: "center", fontSize: 25, letterSpacing: 9, color: "#AAB5C4" }}>BALCONY  ·  02:14</div>
+            {Array.from({ length: 9 }).map((_, i) => <div key={i} style={{ position: "absolute", bottom: "31%", left: `${i * 12 - 5}%`, width: "12%", height: `${18 + (i % 4) * 5}%`, background: "#111925", borderRadius: "8px 8px 0 0" }}>{Array.from({ length: 8 }).map((__, j) => <div key={j} style={{ display: "inline-block", width: 7, height: 10, margin: "8px 7px", background: (i + j) % 3 === 0 ? "#D4A96C" : "#425064", opacity: 0.7 }} />)}</div>)}
+            <div style={{ position: "absolute", bottom: "25%", left: "32%" }}><Figure scale={0.92} /></div>
+            <div style={{ position: "absolute", top: "16%", left: "8%", right: "20%", textAlign: "center", fontSize: 20, letterSpacing: 6, color: "#AAB5C4" }}>BALCONY · 02:14</div>
+            <div style={{ position: "absolute", bottom: "34%", right: "24%", width: 4, height: 105, background: "#AEB8C5", transform: "rotate(18deg)", borderRadius: 8 }} />
           </>
         )}
         {sceneIndex === 4 && (
           <>
-            <div style={{ position: "absolute", top: 110, left: "50%", transform: "translateX(-50%)" }}>
-              <Phone width={360} />
-              <div style={{ position: "absolute", top: 115, left: 30, right: 30, padding: 18, borderRadius: 20, background: "#FFFFFF", color: "#20232A", textAlign: "center", boxShadow: "0 8px 25px #0002" }}>
-                <div style={{ fontSize: 18, opacity: 0.55 }}>ЛОКАЦИЯ</div>
-                <div style={{ fontSize: 30, fontWeight: 700, marginTop: 10 }}>Ты далеко</div>
-                <div style={{ fontSize: 42, fontWeight: 700, marginTop: 15 }}>{Math.round(interpolate(localFrame, [0, 150], [3500, 3500], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))} км</div>
-                <div style={{ fontSize: 16, opacity: 0.55, marginTop: 8 }}>Последнее обновление сейчас</div>
+            <div style={{ position: "absolute", top: "15%", left: "8%", right: "20%", display: "flex", justifyContent: "center" }}>
+              <div style={{ position: "relative" }}>
+                <Phone width={285} />
+                <div style={{ position: "absolute", top: 90, left: 24, right: 24, padding: 14, borderRadius: 18, background: "#FFFFFF", color: "#20232A", textAlign: "center", boxShadow: "0 8px 25px #0002" }}>
+                  <div style={{ fontSize: 14, opacity: 0.55 }}>ЛОКАЦИЯ</div>
+                  <div style={{ fontSize: 24, fontWeight: 700, marginTop: 8 }}>Ты далеко</div>
+                  <div style={{ fontSize: 34, fontWeight: 700, marginTop: 12 }}>3500 км</div>
+                  <div style={{ fontSize: 12, opacity: 0.55, marginTop: 7 }}>Последнее обновление сейчас</div>
+                </div>
               </div>
             </div>
-            <div style={{ position: "absolute", bottom: 100, left: 0, right: 0, textAlign: "center", fontSize: 26, letterSpacing: 5, opacity: 0.45 }}>LOCATION SHARING</div>
+            <div style={{ position: "absolute", top: "59%", left: "8%", right: "20%", textAlign: "center", fontSize: 18, letterSpacing: 4, opacity: 0.45 }}>LOCATION SHARING</div>
           </>
         )}
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 110, right: 110, bottom: 105, textAlign: "center", fontWeight: 700, textShadow: scene.dark ? "0 3px 20px #0008" : "none" }}>
-        <div style={{ fontSize: 66, lineHeight: 1.2 }}>{wordLine(scene.title, 22, 66)}</div>
-        <div style={{ fontSize: 42, marginTop: 22, opacity: 0.82 }}>{wordLine(scene.subtitle, 65, 42)}</div>
+      <div style={captionStyle}>
+        <div style={{ fontSize: 48, lineHeight: 1.22 }}>{wordLine(scene.title, 22)}</div>
+        <div style={{ fontSize: 31, marginTop: 16, opacity: 0.82 }}>{wordLine(scene.subtitle, 65)}</div>
       </div>
-      <div style={{ position: "absolute", bottom: 38, left: 90, right: 90, height: 5, background: scene.dark ? "#FFFFFF30" : "#20232A20", borderRadius: 99, overflow: "hidden" }}>
+      <div style={{ position: "absolute", top: "5%", left: "8%", right: "20%", height: 4, background: scene.dark ? "#FFFFFF30" : "#20232A20", borderRadius: 99, overflow: "hidden" }}>
         <div style={{ height: "100%", width: `${(frame / 959) * 100}%`, background: scene.dark ? "#F5F1EA" : "#20232A" }} />
       </div>
     </AbsoluteFill>
