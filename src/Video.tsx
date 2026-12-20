@@ -41,7 +41,7 @@ export const AlloVideo: React.FC = () => {
     return <span key={i} style={{ display: "inline-block", marginRight: 10, opacity: wordOpacity }}>{word}</span>;
   });
 
-  const safeArt = { position: "absolute" as const, left: "8%", right: "20%", top: "14%", height: "49%", display: "flex", alignItems: "center", justifyContent: "center" as const };
+  const safeArt = { position: "absolute" as const, left: "18%", right: "18%", top: "14%", height: "49%", display: "flex", alignItems: "center", justifyContent: "center" as const };
   const captionStyle: React.CSSProperties = {
     position: "absolute", left: "8%", right: "20%", top: "67%",
     textAlign: "center", fontWeight: 700, textShadow: scene.dark ? "0 3px 20px #0008" : "none"
@@ -52,8 +52,16 @@ export const AlloVideo: React.FC = () => {
       <AbsoluteFill style={{ opacity, transform: `translateY(${lift}px)` }}>
         {sceneIndex === 0 && (
           <>
-            <div style={{ position: "absolute", top: "17%", left: "8%", right: "20%", textAlign: "center", fontSize: 24, letterSpacing: 6, opacity: 0.48 }}>INCOMING CALL</div>
-            <div style={{ position: "absolute", top: "27%", left: "8%", right: "20%", textAlign: "center", fontSize: 280, lineHeight: 1, transform: `rotate(${Math.sin(localFrame / 4) * 7}deg) scale(${1 + Math.sin(localFrame / 7) * 0.035})` }}>📞</div>
+            <div style={{ position: "absolute", top: "23%", left: "18%", right: "18%", textAlign: "center", fontSize: 22, letterSpacing: 6, opacity: 0.48 }}>INCOMING CALL</div>
+            <div style={{ position: "absolute", top: "39%", left: "50%", width: 0, height: 0 }}>
+              {[360, 470].map((diameter, i) => <React.Fragment key={diameter}>
+                <div style={{ position: "absolute", width: diameter, height: diameter, left: -diameter / 2, top: -diameter / 2, border: "5px solid #111", borderLeftColor: "transparent", borderTopColor: "transparent", borderBottomColor: "transparent", borderRadius: "50%", opacity: i === 0 ? 0.65 : 0.3, transform: "rotate(" + (localFrame * 3) + "deg)" }} />
+                <div style={{ position: "absolute", width: diameter, height: diameter, left: -diameter / 2, top: -diameter / 2, border: "5px solid #111", borderRightColor: "transparent", borderTopColor: "transparent", borderBottomColor: "transparent", borderRadius: "50%", opacity: i === 0 ? 0.65 : 0.3, transform: "rotate(" + (-localFrame * 3) + "deg)" }} />
+              </React.Fragment>)}
+              <div style={{ position: "absolute", left: -125, top: -125, width: 250, height: 250, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 230, lineHeight: 1, filter: "grayscale(1) brightness(0)", transform: "rotate(" + (Math.sin(localFrame / 4) * 9) + "deg) scale(" + (1 + Math.sin(localFrame / 7) * 0.04) + ")" }}>📞</div>
+            </div>
+            <div style={{ position: "absolute", top: "39%", left: "18%", width: "28%", textAlign: "center", fontSize: 40, fontWeight: 700, opacity: interpolate(localFrame, [8, 30, 170], [0, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: "translateX(" + interpolate(localFrame, [8, 30], [-90, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) + "px)" }}>бейби звонит</div>
+            <div style={{ position: "absolute", top: "39%", right: "18%", width: "28%", textAlign: "center", fontSize: 44, fontWeight: 700, opacity: interpolate(localFrame, [20, 42, 170], [0, 1, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), transform: "translateX(" + interpolate(localFrame, [20, 42], [90, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) + "px)" }}>«алло»</div>
           </>
         )}
         {sceneIndex === 1 && (
@@ -99,13 +107,12 @@ export const AlloVideo: React.FC = () => {
           </>
         )}
       </AbsoluteFill>
-      <div style={captionStyle}>
-        <div style={{ fontSize: 48, lineHeight: 1.22 }}>{wordLine(scene.title, 22)}</div>
-        <div style={{ fontSize: 31, marginTop: 16, opacity: 0.82 }}>{wordLine(scene.subtitle, 65)}</div>
-      </div>
-      <div style={{ position: "absolute", top: "5%", left: "8%", right: "20%", height: 4, background: scene.dark ? "#FFFFFF30" : "#20232A20", borderRadius: 99, overflow: "hidden" }}>
-        <div style={{ height: "100%", width: `${(frame / 959) * 100}%`, background: scene.dark ? "#F5F1EA" : "#20232A" }} />
-      </div>
+      {sceneIndex !== 0 && (
+        <div style={captionStyle}>
+          <div style={{ fontSize: 48, lineHeight: 1.22 }}>{wordLine(scene.title, 22)}</div>
+          <div style={{ fontSize: 31, marginTop: 16, opacity: 0.82 }}>{wordLine(scene.subtitle, 65)}</div>
+        </div>
+      )}
     </AbsoluteFill>
   );
 };
