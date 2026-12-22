@@ -9,7 +9,7 @@ const paper = "#EEEAE3";
 const muted = "#9A938A";
 
 const Person: React.FC<{x:number;y:number;girl?:boolean;scale?:number;opacity?:number}> = ({x,y,girl=false,scale=1,opacity=1}) => (
-  <g transform={\`translate(\${x} \${y}) scale(\${scale})\`} opacity={opacity}>
+  <g transform={`translate(${x} ${y}) scale(${scale})`} opacity={opacity}>
     {girl ? <>
       <path d="M-42 -76 Q-78 -135 -51 -185 Q-23 -230 29 -206 Q85 -180 63 -100 L72 180 L-72 180 L-63 -85Z" fill="#BDAE9E"/>
       <ellipse cx="0" cy="-112" rx="43" ry="54" fill="#D6B69D"/>
@@ -38,7 +38,7 @@ const Handset: React.FC = () => (
 );
 
 const Phone: React.FC<{x:number;y:number;scale?:number;rotation?:number}> = ({x,y,scale=1,rotation=0}) => (
-  <g transform={\`translate(\${x} \${y}) rotate(\${rotation}) scale(\${scale})\`}>
+  <g transform={`translate(${x} ${y}) rotate(${rotation}) scale(${scale})`}>
     <rect x="-72" y="-137" width="144" height="274" rx="25" fill="#15181D" stroke="#555B63" strokeWidth="5"/>
     <rect x="-63" y="-128" width="126" height="256" rx="18" fill="#F8F7F3"/>
     <rect x="-20" y="-119" width="40" height="6" rx="3" fill="#20242A"/>
@@ -52,7 +52,7 @@ const Phone: React.FC<{x:number;y:number;scale?:number;rotation?:number}> = ({x,
 
 const Caption: React.FC<{first:string;second:string;light?:boolean}> = ({first,second,light=false}) => {
   const f=useCurrentFrame();
-  const line=(s:string,start:number,size:number,color:string)=><div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",columnGap:12,rowGap:4}}>{s.split(" ").map((word,i)=><span key={i} style={{opacity:fade(f,start+i*7,start+i*7+9),transform:\`translateY(\${move(f,start+i*7,start+i*7+9,13)}px)\`,fontSize:size}}>{word}</span>)}</div>;
+  const line=(s:string,start:number,size:number,color:string)=><div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",columnGap:12,rowGap:4}}>{s.split(" ").map((word,i)=><span key={i} style={{opacity:fade(f,start+i*7,start+i*7+9),transform:`translateY(${move(f,start+i*7,start+i*7+9,13)}px)`,fontSize:size}}>{word}</span>)}</div>;
   return <div style={{position:"absolute",left:"8%",right:"8%",top:"72%",textAlign:"center",fontWeight:650,lineHeight:1.35,color:light?"#F4F0E9":ink,textShadow:light?"0 2px 12px #0008":"none"}}>
     {line(first,24,43,ink)}
     <div style={{marginTop:16,opacity:.76,fontWeight:450}}>{line(second,57,30,ink)}</div>
@@ -63,11 +63,11 @@ const SceneOne: React.FC<{f:number}> = ({f}) => <>
   <div style={{position:"absolute",top:"17%",left:0,right:0,textAlign:"center",letterSpacing:7,fontSize:17,color:"#918A81"}}>INCOMING CALL</div>
   <svg viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
     {[215,300,390].map((r,i)=><ellipse key={r} cx="540" cy="765" rx={r+Math.sin(f/8+i)*9} ry={r*.62} fill="none" stroke="#77716A" strokeWidth="3" opacity={.24-i*.045}/>)}
-    <g transform={\`translate(540 765) rotate(\${Math.sin(f/6)*3}) scale(1.75)\`}><Handset/></g>
+    <g transform={`translate(540 765) rotate(${Math.sin(f/6)*3}) scale(1.75)`}><Handset/></g>
     <path d="M190 765 Q135 710 190 655 M890 655 Q945 710 890 765" fill="none" stroke="#918A81" strokeWidth="5" strokeLinecap="round" opacity=".7"/>
   </svg>
-  <div style={{position:"absolute",top:"41%",left:"5%",width:"32%",fontSize:42,lineHeight:1.12,fontWeight:700,textAlign:"center",opacity:fade(f,12,35),transform:\`translateX(\${move(f,12,35,65)}px)\`}}>бейби<br/>звонит</div>
-  <div style={{position:"absolute",top:"41%",right:"5%",width:"27%",fontSize:48,fontWeight:700,textAlign:"center",opacity:fade(f,25,48),transform:\`translateX(\${move(f,25,48,-65)}px)\`}}>«алло»</div>
+  <div style={{position:"absolute",top:"41%",left:"5%",width:"32%",fontSize:42,lineHeight:1.12,fontWeight:700,textAlign:"center",opacity:fade(f,12,35),transform:`translateX(${move(f,12,35,65)}px)`}}>бейби<br/>звонит</div>
+  <div style={{position:"absolute",top:"41%",right:"5%",width:"27%",fontSize:48,fontWeight:700,textAlign:"center",opacity:fade(f,25,48),transform:`translateX(${move(f,25,48,-65)}px)`}}>«алло»</div>
 </>;
 
 const SceneTwo: React.FC<{f:number}> = ({f}) => <>
@@ -80,7 +80,7 @@ const SceneTwo: React.FC<{f:number}> = ({f}) => <>
     <g transform="translate(385 1090) scale(.93)"><Person x={0} y={0}/></g>
     <Phone x={760} y={1010} scale={.65} rotation={Math.sin(f/6)*4}/>
     <path d="M720 850 Q750 765 820 725" stroke="#B5AAA0" strokeWidth="4" strokeDasharray="8 12" fill="none"/>
-    <g opacity={fade(f,20,45)} transform={\`translate(765 495) scale(\${.82+.18*fade(f,20,45)})\`}>
+    <g opacity={fade(f,20,45)} transform={`translate(765 495) scale(${.82+.18*fade(f,20,45)})`}>
       <path d="M-185 28 Q-220 -60 -145 -98 Q-90 -169 -15 -126 Q65 -172 132 -110 Q222 -52 175 33 Q150 103 54 100 L-120 104 Q-198 105 -185 28Z" fill="#F8F5F0" stroke="#BDB4AA" strokeWidth="5"/>
       <Person x={0} y={4} girl scale={.48}/>
     </g>
@@ -101,7 +101,7 @@ const SceneThree: React.FC<{f:number}> = ({f}) => <>
     {Array.from({length:42}).map((_,i)=>{
       const a=i*2.399, radius=95+(i%7)*31, t=fade(f,73+(i%8)*3,150+(i%8)*3);
       const x=390+Math.cos(a)*radius*t, y=900+Math.sin(a)*radius*t;
-      return <rect key={i} x={x} y={y} width={7+i%3*3} height={8+i%4*2} rx="2" fill={i%2?"#343942":"#A79B8E"} opacity={t*.9} transform={\`rotate(\${i*23} \${x} \${y})\`}/>;
+      return <rect key={i} x={x} y={y} width={7+i%3*3} height={8+i%4*2} rx="2" fill={i%2?"#343942":"#A79B8E"} opacity={t*.9} transform={`rotate(${i*23} ${x} ${y})`}/>;
     })}
     <path d="M520 1040 Q570 995 610 1030" stroke="#BDAE9E" strokeWidth="3" strokeDasharray="5 10" fill="none" opacity={fade(f,90,120)}/>
   </svg>
@@ -130,7 +130,7 @@ const SceneFive: React.FC<{f:number}> = ({f}) => <>
     <path d="M0 510 Q250 420 520 520 T1080 480 L1080 1340 L0 1340Z" fill="#DCE2DE"/>
     <path d="M0 800 Q270 700 540 800 T1080 750" fill="none" stroke="#C0CBC5" strokeWidth="4"/>
     <path d="M120 610 L260 555 L380 630 L520 565 L660 640 L810 570 L970 630" stroke="#C6D0CB" strokeWidth="3" fill="none"/>
-    <g transform={\`translate(540 \${800+Math.sin(f/8)*4}) rotate(-7)\`}>
+    <g transform={`translate(540 ${800+Math.sin(f/8)*4}) rotate(-7)`}>
       <rect x="-110" y="-205" width="220" height="410" rx="34" fill="#15181D" stroke="#4E555D" strokeWidth="7"/>
       <rect x="-99" y="-194" width="198" height="388" rx="26" fill="#F8F7F3"/>
       <rect x="-34" y="-184" width="68" height="12" rx="6" fill="#1C2025"/>
