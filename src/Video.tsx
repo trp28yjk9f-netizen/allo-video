@@ -121,7 +121,7 @@ const SceneFour: React.FC<{f:number}> = ({f}) => <>
     <path d="M545 355 L545 1110 M42 1080 L1038 1080" stroke="#75818A" strokeWidth="9" opacity=".8"/>
     <path d="M0 1125 L1080 1125" stroke="#A3AAB0" strokeWidth="12"/>
     <path d="M0 1125 L0 1435 M1080 1125 L1080 1435" stroke="#6D7882" strokeWidth="14"/>
-    {Array.from({length:13}).map((_,i)=><path key={i} d={\`M\${i*90} 1125 L\${i*90} 1435\`} stroke="#87919A" strokeWidth="7"/>)}
+    {Array.from({length:13}).map((_,i)=><path key={i} d={"M" + (i*90) + " 1125 L" + (i*90) + " 1435"} stroke="#87919A" strokeWidth="7"/>)}
     <path d="M0 1435 L1080 1435" stroke="#A3AAB0" strokeWidth="13"/>
     <path d="M0 1460 L1080 1460" stroke="#050A11" strokeWidth="30" opacity=".65"/>
     <path d="M0 1475 L1080 1475 L1080 1920 L0 1920Z" fill="#172231" opacity=".9"/>
