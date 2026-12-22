@@ -19,7 +19,7 @@ export const AlloVideo:React.FC=()=>{
   <div style={{position:"absolute",top:"19%",left:0,right:0,textAlign:"center",fontSize:18,letterSpacing:8,color:"#8C8881"}}>INCOMING CALL</div>
   <svg viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
    {[210,300,390].map((r,i)=><ellipse key={r} cx="540" cy="780" rx={r+Math.sin(f/8+i)*7} ry={r*.62} fill="none" stroke="#22262C" strokeWidth="4" opacity={.17-i*.035}/>)}
-   <g transform={"translate(540 780) rotate("+Math.sin(f/5)*3+") scale(1.7)"}><Handset/></g>
+   <g transform={"translate(540 780) rotate("+(Math.sin(f/5)*3)+") scale(1.7)"}><Handset/></g>
    <path d="M210 780 Q170 740 210 700 M870 700 Q910 740 870 780" fill="none" stroke="#8E8981" strokeWidth="4" opacity=".6"/>
   </svg>
   <div style={{position:"absolute",top:"41%",left:"5%",width:"32%",textAlign:"center",fontSize:42,fontWeight:700,lineHeight:1.1,opacity:fade(f,12,36),transform:"translateX("+interpolate(f,[12,36],[75,0],clamp)+"px)"}}>бейби<br/>звонит</div>
@@ -28,7 +28,7 @@ export const AlloVideo:React.FC=()=>{
  {scene===1&&<>
   <svg viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
    <ellipse cx="530" cy="1295" rx="420" ry="42" fill="#6F675F" opacity=".13"/><rect x="110" y="1070" width="860" height="34" rx="12" fill="#8D8278"/><rect x="145" y="1102" width="28" height="320" fill="#776D65"/><rect x="907" y="1102" width="28" height="320" fill="#776D65"/>
-   <Person x={360} y={1090} scale={1.05}/><g transform={"translate(770 "+(1000+Math.sin(f/5)*5)+") rotate("+Math.sin(f/6)*3+")"}><Phone x={0} y={0} scale={.65}/></g>
+   <Person x={360} y={1090} scale={1.05}/><g transform={"translate(770 "+(1000+Math.sin(f/5)*5)+") rotate("+(Math.sin(f/6)*3)+")"}><Phone x={0} y={0} scale={.65}/></g>
    <path d="M690 790 Q765 675 850 790" fill="none" stroke="#B4AAA0" strokeWidth="5" strokeDasharray="9 13"/>
    <g opacity={fade(f,20,45)} transform={"translate(750 475) scale("+(.8+.2*fade(f,20,45))+")"}><path d="M-180 30 Q-220 -60 -130 -100 Q-70 -180 15 -120 Q110 -170 160 -85 Q250 -10 160 60 Q130 125 20 100 L-120 105 Q-205 110 -180 30Z" fill="#F8F5F0" stroke="#BEB7AE" strokeWidth="5"/><Person x={0} y={5} scale={.43} girl/></g>
    <path d="M550 1015 Q620 930 670 900" fill="none" stroke="#9B9187" strokeWidth="4" strokeDasharray="8 12"/>
