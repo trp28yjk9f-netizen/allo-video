@@ -152,9 +152,10 @@ const SceneFive: React.FC<{f:number}> = ({f}) => <>
       <text x="0" y="153" textAnchor="middle" fontSize="31" fontWeight="700" fill="#24282D">3500 км</text>
     </g>
     <g transform="translate(815 1100) rotate(-17)">
-      <path d="M-65 175 Q-105 154 -112 96 L-119 23 Q-121 -4 -99 -10 Q-77 -15 -69 12 L-57 61 L-54 -92 Q-52 -121 -27 -121 Q-2 -120 -4 -91 L-2 15 L8 -119 Q12 -148 38 -142 Q62 -136 54 -106 L44 18 L61 -76 Q68 -104 91 -94 Q112 -84 100 -54 L80 52 L102 20 Q119 1 137 17 Q155 34 137 58 L91 143 Q66 194 15 207 Q-27 215 -65 175Z" fill="#C99F83" stroke="#A77E66" strokeWidth="5" strokeLinejoin="round"/>
-      <path d="M-87 30 Q-72 70 -50 83 M5 26 Q13 52 31 58 M51 25 Q61 48 76 52 M-28 4 L-25 64" fill="none" stroke="#A77E66" strokeWidth="3.5" strokeLinecap="round"/>
-      <path d="M-48 -82 Q-38 -98 -22 -91 M20 -105 Q34 -119 46 -104 M72 -64 Q84 -75 94 -64" fill="none" stroke="#DDB99F" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M-70 190 Q-105 171 -112 116 L-121 43 Q-124 15 -105 5 Q-84 -5 -72 22 L-55 67 L-59 -91 Q-59 -122 -34 -125 Q-7 -128 -6 -96 L-2 15 L8 -118 Q10 -151 37 -149 Q65 -147 60 -112 L47 24 L66 -82 Q72 -112 98 -104 Q123 -96 111 -63 L87 55 L111 26 Q130 8 148 28 Q164 48 144 73 L94 160 Q69 207 18 219 Q-30 229 -70 190Z" fill="#C99F83" stroke="#A77E66" strokeWidth="5" strokeLinejoin="round"/>
+      <path d="M-94 45 Q-76 83 -54 98 M-28 8 Q-22 49 -5 68 M25 19 Q31 57 47 69 M72 40 Q81 67 95 73" fill="none" stroke="#A77E66" strokeWidth="3.5" strokeLinecap="round"/>
+      <path d="M-48 -83 Q-39 -101 -22 -93 M19 -105 Q34 -123 49 -105 M76 -65 Q89 -82 102 -66" fill="none" stroke="#E0BBA1" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M-64 185 Q-18 222 35 205" fill="none" stroke="#E4C0A5" strokeWidth="5" strokeLinecap="round" opacity=".8"/>
     </g> </svg>
   <Caption first="ты одна, ты одна," second="ты так далеко"/>
 </>;
