@@ -1,71 +1,167 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
 
-const clamp={extrapolateLeft:"clamp" as const,extrapolateRight:"clamp" as const};
-const fade=(f:number,a=0,b=20)=>interpolate(f,[a,b],[0,1],clamp);
-const ink="#191B20", paper="#EAE6DF", skin="#C8A58C", hoodie="#292D34";
-const Person:React.FC<{x:number;y:number;scale?:number;girl?:boolean;opacity?:number}> = ({x,y,scale=1,girl=false,opacity=1}) => <g transform={"translate("+x+" "+y+") scale("+scale+")"} opacity={opacity}>
-  {girl?<><path d="M-55 40 Q-80 -70 -35 -105 Q35 -135 57 -50 L55 180 L-60 180Z" fill="#C9BDAF"/><ellipse cy="-45" rx="40" ry="50" fill={skin}/><path d="M-42 -52 Q-55 -112 0 -112 Q52 -100 43 -43 Q15 -72 -12 -65Z" fill="#C9BDAF"/><path d="M-75 50 Q-50 15 -28 15 L28 15 Q55 18 75 50 L95 210 L-95 210Z" fill="#F2EEE7"/><path d="M-55 205 L-58 345 L-12 345 L-5 210 M15 210 L17 345 L60 345 L58 205" fill="#D9D1C8"/></>:<><path d="M-43 -60 Q-55 -118 -5 -120 Q50 -120 47 -65 L35 12 L-45 12Z" fill="#111318"/><ellipse cy="-43" rx="41" ry="50" fill={skin}/><path d="M-44 -52 Q-54 -110 -7 -115 Q30 -127 48 -72 L26 -63 Q4 -83 -16 -68Z" fill="#111318"/><path d="M-78 45 Q-48 14 -30 16 L30 16 Q55 16 78 45 L98 210 L-98 210Z" fill={hoodie}/><path d="M-65 204 L-61 345 L-12 345 L-5 210 M14 210 L16 345 L65 345 L66 204" fill="#20242B"/><path d="M-72 345 L-6 345 L-5 360 L-80 360 M16 345 L66 345 L83 360 L14 360" fill="#101318"/></>}
-</g>;
-const Phone:React.FC<{x:number;y:number;scale?:number;angle?:number}> = ({x,y,scale=1,angle=0})=><g transform={"translate("+x+" "+y+") rotate("+angle+") scale("+scale+")"}><rect x="-72" y="-137" width="144" height="274" rx="24" fill="#171A20" stroke="#555B63" strokeWidth="5"/><rect x="-63" y="-128" width="126" height="256" rx="18" fill="#F8F6F1"/><rect x="-22" y="-119" width="44" height="6" rx="3" fill="#20242B"/><path d="M-63 -15 Q0 -60 63 -15 L63 70 L-63 70Z" fill="#DCE5E4"/><circle cx="-25" cy="0" r="12" fill="#E8B879"/><circle cx="35" cy="34" r="12" fill="#8EA6A5"/><rect x="-40" y="88" width="80" height="22" rx="11" fill="#E5E1DA"/></g>;
-const Handset:React.FC=()=> <g><path d="M-115 -47 Q-145 -83 -117 -105 L-82 -128 Q-60 -140 -43 -118 L-12 -75 Q2 -55 -17 -37 L-36 -18 Q-3 34 39 49 L59 28 Q77 10 98 25 L137 53 Q159 69 143 91 L119 125 Q103 148 72 136 Q-20 100 -82 27 Q-113 -10 -115 -47Z" fill="#090B0F" stroke="#343941" strokeWidth="7" strokeLinejoin="round"/><path d="M-108 -87 L-77 -110 Q-67 -116 -58 -103 L-34 -69 Q-27 -58 -38 -48 L-57 -29 Q-82 -48 -108 -87Z M65 57 L89 33 Q99 23 111 33 L143 57 Q154 66 143 81 L120 113 Q91 99 65 57Z" fill="#252A32"/></g>;
-const Caption:React.FC<{line1:string;line2:string;color?:string}> = ({line1,line2,color=ink})=>{const f=useCurrentFrame();const words=(s:string,start:number)=><>{s.split(" ").map((w,i)=><span key={i} style={{display:"inline-block",marginRight:10,opacity:fade(f,start+i*8,start+i*8+9),transform:"translateY("+interpolate(f,[start+i*8,start+i*8+9],[12,0],clamp)+"px)"}}>{w}</span>)}</>;return <><div style={{position:"absolute",top:"70%",left:"7%",right:"7%",textAlign:"center",fontSize:42,fontWeight:700,color,lineHeight:1.2}}>{words(line1,22)}</div><div style={{position:"absolute",top:"75%",left:"8%",right:"8%",textAlign:"center",fontSize:31,color:color==ink?"#77716A":"#C4C8CE"}}>{words(line2,58)}</div></>};
-export const AlloVideo:React.FC=()=>{
- const frame=useCurrentFrame(), scene=Math.min(4,Math.floor(frame/192)), f=frame-scene*192;
- const bg=[paper,"#E8E4DE","#E6E2DC","#111A27","#E7E4DE"][scene];
- return <AbsoluteFill style={{background:bg,overflow:"hidden",fontFamily:"Arial,sans-serif"}}>
- <AbsoluteFill style={{opacity:interpolate(f,[0,12,174,192],[0,1,1,0],clamp)}}>
- {scene===0&&<>
-  <div style={{position:"absolute",top:"19%",left:0,right:0,textAlign:"center",fontSize:18,letterSpacing:8,color:"#8C8881"}}>INCOMING CALL</div>
+const clamp = {extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const};
+const fade = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], clamp);
+const move = (f: number, a: number, b: number, from: number, to = 0) => interpolate(f, [a, b], [from, to], clamp);
+const ink = "#202126";
+const paper = "#EEEAE3";
+const muted = "#9A938A";
+
+const Person: React.FC<{x:number;y:number;girl?:boolean;scale?:number;opacity?:number}> = ({x,y,girl=false,scale=1,opacity=1}) => (
+  <g transform={\`translate(\${x} \${y}) scale(\${scale})\`} opacity={opacity}>
+    {girl ? <>
+      <path d="M-42 -76 Q-78 -135 -51 -185 Q-23 -230 29 -206 Q85 -180 63 -100 L72 180 L-72 180 L-63 -85Z" fill="#BDAE9E"/>
+      <ellipse cx="0" cy="-112" rx="43" ry="54" fill="#D6B69D"/>
+      <path d="M-45 -126 Q-55 -192 -5 -203 Q45 -205 52 -144 Q25 -162 5 -155 Q-20 -150 -45 -126Z" fill="#C8B9A8"/>
+      <path d="M-66 -45 Q-42 -65 -25 -64 L26 -64 Q48 -62 66 -42 L88 155 L-88 155Z" fill="#F5F1EA" stroke="#D2C9BE" strokeWidth="3"/>
+      <path d="M-46 150 L-48 310 L-12 310 L-4 155 M15 155 L20 310 L55 310 L48 150" fill="#D8D0C6"/>
+      <path d="M-54 -34 Q-84 30 -77 88 M54 -34 Q78 18 74 75" stroke="#BDAE9E" strokeWidth="18" strokeLinecap="round" fill="none"/>
+    </> : <>
+      <path d="M-48 -140 Q-72 -204 -16 -220 Q44 -232 57 -170 L48 -78 L-55 -76Z" fill="#15171B"/>
+      <ellipse cx="0" cy="-120" rx="43" ry="54" fill="#B98F76"/>
+      <path d="M-47 -135 Q-55 -205 -5 -215 Q40 -221 53 -164 L30 -157 Q6 -177 -15 -157 Q-32 -145 -47 -135Z" fill="#17191D"/>
+      <path d="M-69 -52 Q-45 -70 -25 -70 L28 -70 Q49 -68 70 -50 L90 154 L-90 154Z" fill="#282C33" stroke="#171A20" strokeWidth="3"/>
+      <path d="M-50 150 L-54 310 L-14 310 L-4 155 M15 155 L20 310 L58 310 L49 150" fill="#20242A"/>
+      <path d="M-57 310 L-5 310 L8 329 L-72 329Z M18 310 L60 310 L76 329 L12 329Z" fill="#111419"/>
+      <path d="M-53 -35 Q-83 5 -80 62 M53 -35 Q82 4 78 58" stroke="#282C33" strokeWidth="22" strokeLinecap="round" fill="none"/>
+    </>}
+  </g>
+);
+
+const Handset: React.FC = () => (
+  <g>
+    <path d="M-130 -54 Q-153 -91 -119 -116 L-82 -140 Q-57 -154 -39 -127 L-8 -82 Q8 -58 -13 -37 L-34 -17 Q-5 28 40 48 L61 27 Q80 8 103 25 L145 54 Q166 70 148 96 L122 131 Q105 153 72 139 Q-25 102 -89 25 Q-122 -13 -130 -54Z" fill="#101216" stroke="#444951" strokeWidth="7" strokeLinejoin="round"/>
+    <path d="M-119 -91 L-81 -120 Q-69 -128 -59 -111 L-35 -75 Q-27 -62 -40 -50 L-61 -30 Q-94 -54 -119 -91Z M68 57 L92 34 Q104 23 117 35 L151 60 Q161 68 149 85 L121 117 Q88 98 68 57Z" fill="#292D34"/>
+    <path d="M-95 -95 L-67 -113 M93 69 L121 91" stroke="#555B63" strokeWidth="4" strokeLinecap="round"/>
+  </g>
+);
+
+const Phone: React.FC<{x:number;y:number;scale?:number;rotation?:number}> = ({x,y,scale=1,rotation=0}) => (
+  <g transform={\`translate(\${x} \${y}) rotate(\${rotation}) scale(\${scale})\`}>
+    <rect x="-72" y="-137" width="144" height="274" rx="25" fill="#15181D" stroke="#555B63" strokeWidth="5"/>
+    <rect x="-63" y="-128" width="126" height="256" rx="18" fill="#F8F7F3"/>
+    <rect x="-20" y="-119" width="40" height="6" rx="3" fill="#20242A"/>
+    <rect x="-53" y="-91" width="106" height="195" rx="10" fill="#E4EAE7"/>
+    <path d="M-53 12 Q-20 -27 9 -3 T53 -10 L53 104 L-53 104Z" fill="#D4DEDA"/>
+    <path d="M-53 40 Q-8 9 15 37 T53 23" fill="none" stroke="#AABBB5" strokeWidth="3"/>
+    <circle cx="-24" cy="-23" r="10" fill="#D8A66C"/><circle cx="30" cy="38" r="10" fill="#849E9A"/>
+    <rect x="-37" y="83" width="74" height="8" rx="4" fill="#C7D0CC"/>
+  </g>
+);
+
+const Caption: React.FC<{first:string;second:string;light?:boolean}> = ({first,second,light=false}) => {
+  const f=useCurrentFrame();
+  const line=(s:string,start:number,size:number,color:string)=><div style={{display:"flex",justifyContent:"center",flexWrap:"wrap",columnGap:12,rowGap:4}}>{s.split(" ").map((word,i)=><span key={i} style={{opacity:fade(f,start+i*7,start+i*7+9),transform:\`translateY(\${move(f,start+i*7,start+i*7+9,13)}px)\`,fontSize:size}}>{word}</span>)}</div>;
+  return <div style={{position:"absolute",left:"8%",right:"8%",top:"72%",textAlign:"center",fontWeight:650,lineHeight:1.35,color:light?"#F4F0E9":ink,textShadow:light?"0 2px 12px #0008":"none"}}>
+    {line(first,24,43,ink)}
+    <div style={{marginTop:16,opacity:.76,fontWeight:450}}>{line(second,57,30,ink)}</div>
+  </div>;
+};
+
+const SceneOne: React.FC<{f:number}> = ({f}) => <>
+  <div style={{position:"absolute",top:"17%",left:0,right:0,textAlign:"center",letterSpacing:7,fontSize:17,color:"#918A81"}}>INCOMING CALL</div>
   <svg viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
-   {[210,300,390].map((r,i)=><ellipse key={r} cx="540" cy="780" rx={r+Math.sin(f/8+i)*7} ry={r*.62} fill="none" stroke="#22262C" strokeWidth="4" opacity={.17-i*.035}/>)}
-   <g transform={"translate(540 780) rotate("+(Math.sin(f/5)*3)+") scale(1.7)"}><Handset/></g>
-   <path d="M210 780 Q170 740 210 700 M870 700 Q910 740 870 780" fill="none" stroke="#8E8981" strokeWidth="4" opacity=".6"/>
+    {[215,300,390].map((r,i)=><ellipse key={r} cx="540" cy="765" rx={r+Math.sin(f/8+i)*9} ry={r*.62} fill="none" stroke="#77716A" strokeWidth="3" opacity={.24-i*.045}/>)}
+    <g transform={\`translate(540 765) rotate(\${Math.sin(f/6)*3}) scale(1.75)\`}><Handset/></g>
+    <path d="M190 765 Q135 710 190 655 M890 655 Q945 710 890 765" fill="none" stroke="#918A81" strokeWidth="5" strokeLinecap="round" opacity=".7"/>
   </svg>
-  <div style={{position:"absolute",top:"41%",left:"5%",width:"32%",textAlign:"center",fontSize:42,fontWeight:700,lineHeight:1.1,opacity:fade(f,12,36),transform:"translateX("+interpolate(f,[12,36],[75,0],clamp)+"px)"}}>бейби<br/>звонит</div>
-  <div style={{position:"absolute",top:"41%",right:"5%",width:"27%",textAlign:"center",fontSize:47,fontWeight:700,opacity:fade(f,24,48),transform:"translateX("+interpolate(f,[24,48],[-75,0],clamp)+"px)"}}>«алло»</div>
- </>}
- {scene===1&&<>
+  <div style={{position:"absolute",top:"41%",left:"5%",width:"32%",fontSize:42,lineHeight:1.12,fontWeight:700,textAlign:"center",opacity:fade(f,12,35),transform:\`translateX(\${move(f,12,35,65)}px)\`}}>бейби<br/>звонит</div>
+  <div style={{position:"absolute",top:"41%",right:"5%",width:"27%",fontSize:48,fontWeight:700,textAlign:"center",opacity:fade(f,25,48),transform:\`translateX(\${move(f,25,48,-65)}px)\`}}>«алло»</div>
+</>;
+
+const SceneTwo: React.FC<{f:number}> = ({f}) => <>
+  <div style={{position:"absolute",top:"15%",left:0,right:0,textAlign:"center",letterSpacing:6,fontSize:16,color:"#938C83"}}>THE THOUGHTS I CAN'T TURN OFF</div>
   <svg viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
-   <ellipse cx="530" cy="1295" rx="420" ry="42" fill="#6F675F" opacity=".13"/><rect x="110" y="1070" width="860" height="34" rx="12" fill="#8D8278"/><rect x="145" y="1102" width="28" height="320" fill="#776D65"/><rect x="907" y="1102" width="28" height="320" fill="#776D65"/>
-   <Person x={360} y={1090} scale={1.05}/><g transform={"translate(770 "+(1000+Math.sin(f/5)*5)+") rotate("+(Math.sin(f/6)*3)+")"}><Phone x={0} y={0} scale={.65}/></g>
-   <path d="M690 790 Q765 675 850 790" fill="none" stroke="#B4AAA0" strokeWidth="5" strokeDasharray="9 13"/>
-   <g opacity={fade(f,20,45)} transform={"translate(750 475) scale("+(.8+.2*fade(f,20,45))+")"}><path d="M-180 30 Q-220 -60 -130 -100 Q-70 -180 15 -120 Q110 -170 160 -85 Q250 -10 160 60 Q130 125 20 100 L-120 105 Q-205 110 -180 30Z" fill="#F8F5F0" stroke="#BEB7AE" strokeWidth="5"/><Person x={0} y={5} scale={.43} girl/></g>
-   <path d="M550 1015 Q620 930 670 900" fill="none" stroke="#9B9187" strokeWidth="4" strokeDasharray="8 12"/>
+    <ellipse cx="540" cy="1320" rx="425" ry="38" fill="#766E65" opacity=".13"/>
+    <rect x="105" y="1090" width="870" height="32" rx="9" fill="#968A7F"/>
+    <rect x="140" y="1120" width="28" height="305" fill="#7E746A"/><rect x="912" y="1120" width="28" height="305" fill="#7E746A"/>
+    <path d="M168 1130 L912 1130" stroke="#B8ADA1" strokeWidth="5"/>
+    <g transform="translate(385 1090) scale(.93)"><Person x={0} y={0}/></g>
+    <Phone x={760} y={1010} scale={.65} rotation={Math.sin(f/6)*4}/>
+    <path d="M720 850 Q750 765 820 725" stroke="#B5AAA0" strokeWidth="4" strokeDasharray="8 12" fill="none"/>
+    <g opacity={fade(f,20,45)} transform={\`translate(765 495) scale(\${.82+.18*fade(f,20,45)})\`}>
+      <path d="M-185 28 Q-220 -60 -145 -98 Q-90 -169 -15 -126 Q65 -172 132 -110 Q222 -52 175 33 Q150 103 54 100 L-120 104 Q-198 105 -185 28Z" fill="#F8F5F0" stroke="#BDB4AA" strokeWidth="5"/>
+      <Person x={0} y={4} girl scale={.48}/>
+    </g>
+    <path d="M570 1000 Q640 900 690 855" stroke="#A79B90" strokeWidth="4" strokeDasharray="8 12" fill="none"/>
+    <path d="M725 965 Q750 940 775 965" stroke="#A79B90" strokeWidth="4" fill="none"/>
   </svg>
-  <div style={{position:"absolute",top:"15%",left:0,right:0,textAlign:"center",fontSize:18,letterSpacing:6,color:"#89837B"}}>THE THOUGHTS I CAN'T TURN OFF</div><Caption line1="бейби звонит алло," line2="но не беру телефон"/>
- </>}
- {scene===2&&<>
+  <Caption first="бейби звонит, алло," second="но не беру телефон"/>
+</>;
+
+const SceneThree: React.FC<{f:number}> = ({f}) => <>
+  <div style={{position:"absolute",top:"15%",left:0,right:0,textAlign:"center",letterSpacing:6,fontSize:16,color:"#8D867E"}}>SOMEWHERE BETWEEN US</div>
   <svg viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
-   <ellipse cx="540" cy="1320" rx="410" ry="45" fill="#6F675F" opacity=".12"/>
-   <Person x={355} y={1025} scale={1.02} opacity={1-fade(f,76,164)*.94}/><Person x={730} y={1025} scale={1.02} girl/>
-   {Array.from({length:28}).map((_,i)=>{const a=i*2.399,r=120+(i%6)*34,t=fade(f,75+(i%7)*3,155+(i%7)*3),x=355+Math.cos(a)*r*t,y=900+Math.sin(a)*r*t;return <rect key={i} x={x} y={y} width={8+i%3*3} height={8+i%3*3} rx="2" fill={i%2?"#343943":"#9A9288"} opacity={t*.9} transform={"rotate("+i*21+" "+x+" "+y+")"}/>})}
-   <path d="M470 780 Q540 700 615 780" fill="none" stroke="#B9B1A8" strokeWidth="4" strokeDasharray="8 12"/><text x="540" y="740" textAnchor="middle" fontSize="76" fill="#8B8985">?</text>
+    <ellipse cx="540" cy="1360" rx="390" ry="42" fill="#7B736A" opacity=".13"/>
+    <Person x={390} y={1015} scale={1.08} opacity={1-fade(f,80,164)*.98}/>
+    <Person x={730} y={1015} girl scale={1.08}/>
+    <path d="M455 820 Q540 745 615 820" fill="none" stroke="#B5AAA0" strokeWidth="4" strokeDasharray="7 12" opacity={fade(f,40,65)}/>
+    <text x="540" y="755" textAnchor="middle" fontSize="82" fontWeight="300" fill="#89837B" opacity={fade(f,40,65)}>?</text>
+    {Array.from({length:42}).map((_,i)=>{
+      const a=i*2.399, radius=95+(i%7)*31, t=fade(f,73+(i%8)*3,150+(i%8)*3);
+      const x=390+Math.cos(a)*radius*t, y=900+Math.sin(a)*radius*t;
+      return <rect key={i} x={x} y={y} width={7+i%3*3} height={8+i%4*2} rx="2" fill={i%2?"#343942":"#A79B8E"} opacity={t*.9} transform={\`rotate(\${i*23} \${x} \${y})\`}/>;
+    })}
+    <path d="M520 1040 Q570 995 610 1030" stroke="#BDAE9E" strokeWidth="3" strokeDasharray="5 10" fill="none" opacity={fade(f,90,120)}/>
   </svg>
-  <div style={{position:"absolute",top:"15%",left:0,right:0,textAlign:"center",fontSize:18,letterSpacing:6,color:"#89837B"}}>SOMEWHERE BETWEEN US</div><Caption line1="меня сегодня нет рядом" line2="и с нею что-то не то…"/>
- </>}
- {scene===3&&<>
-  <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,#111A27 0%,#26364A 57%,#101722 100%)"}}/>
+  <Caption first="меня сегодня нет рядом" second="и с нею что-то не то…"/>
+</>;
+
+const SceneFour: React.FC<{f:number}> = ({f}) => <>
+  <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,#111A27 0%,#26364A 58%,#101722 100%)"}}/>
   <svg viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
-   <circle cx="825" cy="330" r="76" fill="#E7D7B7" opacity=".85"/>
-   {Array.from({length:11}).map((_,i)=><g key={i}><rect x={i*104-12} y={720+i%4*35} width="110" height={570-i%3*50} fill="#0C1420"/>{Array.from({length:8}).map((__,j)=><rect key={j} x={i*104+10+j%3*27} y={770+j*45} width="10" height="17" fill={(i+j)%3===0?"#D6A76B":"#53647A"} opacity=".7"/>)}</g>)}
-   <path d="M0 1300 Q250 1250 500 1310 T1080 1280 L1080 1920 L0 1920Z" fill="#0D1420"/>
-   <Person x={400} y={1000} scale={.94} opacity={1-fade(f,75,160)*.94}/>
-   {Array.from({length:32}).map((_,i)=>{const a=i*2.399,r=100+i%7*29,t=fade(f,75+i%8*3,155+i%8*3),x=400+Math.cos(a)*r*t,y=890+Math.sin(a)*r*t;return <rect key={i} x={x} y={y} width="10" height="13" rx="2" fill={i%2?"#353D49":"#A69B8D"} opacity={t*.85} transform={"rotate("+i*19+" "+x+" "+y+")"}/>})}
-   <Person x={730} y={1000} scale={.94} girl/>
-   <path d="M445 1010 Q490 940 530 1015" stroke="#D7C6AE" strokeWidth="7" strokeLinecap="round" fill="none" opacity={fade(f,80,100)}/>
-   <circle cx="550" cy="1000" r={8+fade(f,80,150)*26} fill="#E8B879" opacity=".7"/>
+    <circle cx="820" cy="310" r="66" fill="#E8DCC3" opacity=".9"/>
+    {Array.from({length:12}).map((_,i)=><g key={i}><rect x={i*100-8} y={690+(i%4)*40} width="106" height={610-(i%3)*55} fill="#0C1420"/>{Array.from({length:7}).map((__,j)=><rect key={j} x={i*100+12+(j%3)*26} y={750+j*48} width="9" height="16" fill={(i+j)%3===0?"#D6A76B":"#53647A"} opacity=".72"/>)}</g>)}
+    <path d="M0 1280 Q260 1210 520 1280 T1080 1250 L1080 1920 L0 1920Z" fill="#0C1420"/>
+    <path d="M60 630 L60 1450 M60 650 L1020 650 M1018 650 L1018 1450" stroke="#77808A" strokeWidth="9" fill="none" opacity=".7"/>
+    <path d="M60 820 L1020 820" stroke="#77808A" strokeWidth="5" opacity=".6"/>
+    <Person x={520} y={1020} scale={1.08}/>
+    <path d="M568 955 Q590 938 604 951" stroke="#E8A76B" strokeWidth="7" strokeLinecap="round" opacity={fade(f,25,40)}/>
+    <path d="M606 940 Q640 910 612 880 Q596 861 619 838" stroke="#C5C5C1" strokeWidth="4" fill="none" opacity={fade(f,38,90)} strokeLinecap="round"/>
+    <text x="875" y="590" textAnchor="middle" fontSize="28" letterSpacing="4" fill="#B8C0C9">02:14</text>
   </svg>
-  <div style={{position:"absolute",top:"18%",left:0,right:0,textAlign:"center",fontSize:18,letterSpacing:7,color:"#B9C1CA"}}>BALCONY · 02:14</div><Caption line1="я один, я курю," line2="я вышел на балкон" color="#F5F1EA"/>
- </>}
- {scene===4&&<>
+  <Caption first="я один, я курю," second="я вышел на балкон" light/>
+</>;
+
+const SceneFive: React.FC<{f:number}> = ({f}) => <>
+  <div style={{position:"absolute",top:"15%",left:0,right:0,textAlign:"center",letterSpacing:6,fontSize:16,color:"#8D867E"}}>LOCATION SHARING</div>
   <svg viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
-   <path d="M0 510 Q250 420 520 520 T1080 480 L1080 1320 L0 1320Z" fill="#D6DCD9"/><path d="M0 800 Q270 700 540 800 T1080 750" fill="none" stroke="#B8C2C0" strokeWidth="4"/>
-   <g transform={"translate(540 "+(780+Math.sin(f/8)*4)+") rotate(-7)"}><Phone x={0} y={0} scale={1.48}/></g>
-   <g transform="translate(540 780)"><rect x="-84" y="-86" width="168" height="188" rx="18" fill="#F9F8F4"/><text x="0" y="-52" textAnchor="middle" fontSize="14" letterSpacing="3" fill="#8A8F91">FIND MY</text><circle cx="-42" cy="-15" r="13" fill="#8BA9A6"/><circle cx="43" cy="35" r="13" fill="#D6A66E"/><path d="M-42 -15 Q-8 -8 43 35" fill="none" stroke="#839A98" strokeWidth="3" strokeDasharray="6 6"/><text x="0" y="82" textAnchor="middle" fontSize="29" fontWeight="700" fill="#252A30">3500 км</text></g>
-   <g transform="translate(820 1120) rotate(-17) scale(1.2)"><path d="M-90 160 Q-130 70 -100 -10 Q-80 -70 -45 -45 Q-25 -35 -20 10 L-10 -110 Q0 -145 25 -130 Q45 -120 35 -80 L35 -5 L53 -75 Q65 -100 84 -85 Q101 -70 82 -25 L70 25 Q112 -12 130 10 Q146 30 112 72 L65 150 Q25 205 -40 195Z" fill="#C9A98F" stroke="#A88973" strokeWidth="5"/></g>
+    <path d="M0 510 Q250 420 520 520 T1080 480 L1080 1340 L0 1340Z" fill="#DCE2DE"/>
+    <path d="M0 800 Q270 700 540 800 T1080 750" fill="none" stroke="#C0CBC5" strokeWidth="4"/>
+    <path d="M120 610 L260 555 L380 630 L520 565 L660 640 L810 570 L970 630" stroke="#C6D0CB" strokeWidth="3" fill="none"/>
+    <g transform={\`translate(540 \${800+Math.sin(f/8)*4}) rotate(-7)\`}>
+      <rect x="-110" y="-205" width="220" height="410" rx="34" fill="#15181D" stroke="#4E555D" strokeWidth="7"/>
+      <rect x="-99" y="-194" width="198" height="388" rx="26" fill="#F8F7F3"/>
+      <rect x="-34" y="-184" width="68" height="12" rx="6" fill="#1C2025"/>
+      <text x="0" y="-140" textAnchor="middle" fontSize="18" letterSpacing="3" fill="#858B89">FIND MY</text>
+      <rect x="-82" y="-120" width="164" height="226" rx="12" fill="#E2E9E5"/>
+      <path d="M-82 -12 L-38 -52 L-4 -28 L35 -76 L82 -38 M-82 56 L-34 25 L8 54 L82 8" stroke="#C1CDC7" strokeWidth="7" fill="none"/>
+      <path d="M-48 -10 Q-5 15 48 60" stroke="#809B94" strokeWidth="4" strokeDasharray="8 8" fill="none"/>
+      <circle cx="-48" cy="-10" r="14" fill="#8EA9A0" stroke="#F8F7F3" strokeWidth="5"/>
+      <circle cx="48" cy="60" r="14" fill="#D5A36B" stroke="#F8F7F3" strokeWidth="5"/>
+      <text x="0" y="153" textAnchor="middle" fontSize="31" fontWeight="700" fill="#24282D">3500 км</text>
+    </g>
+    <g transform="translate(825 1100) rotate(-17)">
+      <path d="M-95 160 Q-130 70 -100 -10 Q-80 -70 -45 -45 Q-25 -35 -20 10 L-10 -110 Q0 -145 25 -130 Q45 -120 35 -80 L35 -5 L53 -75 Q65 -100 84 -85 Q101 -70 82 -25 L70 25 Q112 -12 130 10 Q146 30 112 72 L65 150 Q25 205 -40 195Z" fill="#C9A98F" stroke="#A88973" strokeWidth="5"/>
+      <path d="M-45 0 L-42 85 M20 -30 L18 72 M70 20 L50 88" stroke="#B38F78" strokeWidth="3" fill="none" opacity=".7"/>
+    </g>
   </svg>
-  <div style={{position:"absolute",top:"16%",left:0,right:0,textAlign:"center",fontSize:18,letterSpacing:5,color:"#8A8983"}}>LOCATION SHARING</div><Caption line1="ты одна, ты одна," line2="ты так далеко"/>
- </>}
- </AbsoluteFill></AbsoluteFill>;
+  <Caption first="ты одна, ты одна," second="ты так далеко"/>
+</>;
+
+export const AlloVideo: React.FC = () => {
+  const frame=useCurrentFrame();
+  const scene=Math.min(4,Math.floor(frame/192));
+  const f=frame-scene*192;
+  const backgrounds=[paper,"#EAE6DF","#EAE6DF","#111A27","#EAE6DF"];
+  return <AbsoluteFill style={{background:backgrounds[scene],overflow:"hidden",fontFamily:"Arial, sans-serif"}}>
+    <AbsoluteFill style={{opacity:interpolate(f,[0,12,174,192],[0,1,1,0],clamp)}}>
+      {scene===0&&<SceneOne f={f}/>}
+      {scene===1&&<SceneTwo f={f}/>}
+      {scene===2&&<SceneThree f={f}/>}
+      {scene===3&&<SceneFour f={f}/>}
+      {scene===4&&<SceneFive f={f}/>}
+    </AbsoluteFill>
+  </AbsoluteFill>;
 };
