@@ -124,10 +124,15 @@ const SceneFour: React.FC<{f:number}> = ({f}) => <>
     {Array.from({length:13}).map((_,i)=><path key={i} d={\`M\${i*90} 1125 L\${i*90} 1435\`} stroke="#87919A" strokeWidth="7"/>)}
     <path d="M0 1435 L1080 1435" stroke="#A3AAB0" strokeWidth="13"/>
     <path d="M0 1460 L1080 1460" stroke="#050A11" strokeWidth="30" opacity=".65"/>
+    <path d="M0 1475 L1080 1475 L1080 1920 L0 1920Z" fill="#172231" opacity=".9"/>
+    <path d="M0 1475 L540 1570 L1080 1475 M540 1570 L540 1920" fill="none" stroke="#344457" strokeWidth="5" opacity=".55"/>
     <Person x={480} y={1005} scale={.94}/>
-    <path d="M525 930 Q548 914 565 929" stroke="#E8A76B" strokeWidth="8" strokeLinecap="round" opacity={fade(f,20,34)}/>
-    <path d="M566 922 Q594 891 574 865 Q554 842 584 816 Q609 795 590 766" stroke="#C9C9C5" strokeWidth="5" fill="none" opacity={fade(f,30,80)} strokeLinecap="round"/>
-    <path d="M565 930 L590 917" stroke="#F0B879" strokeWidth="4" strokeLinecap="round"/>
+    <g opacity={fade(f,20,34)} transform="translate(558 925) rotate(-18)">
+      <rect x="-2" y="-25" width="48" height="9" rx="4.5" fill="#E8DED0" stroke="#A99B8C" strokeWidth="2"/>
+      <rect x="37" y="-25" width="9" height="9" rx="3" fill="#E5A05E"/>
+      <circle cx="45" cy="-20.5" r="7" fill="#F1A45D" opacity=".45"/>
+    </g>
+    <path d="M566 900 Q594 869 574 843 Q554 820 584 794 Q609 773 590 744" stroke="#C9C9C5" strokeWidth="5" fill="none" opacity={fade(f,30,80)} strokeLinecap="round"/>
     <text x="890" y="315" textAnchor="middle" fontSize="27" letterSpacing="4" fill="#C5CCD3">02:14</text>
   </svg>
   <Caption first="я один, я курю," second="я вышел на балкон" light/>
